@@ -1,3 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+using PumpCare.Podaci.Kontekst;
+using PumpCare.Podaci.Repozitorijumi;
+using PumpCare.PoslovnaLogika.Klase;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +10,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddDbContext<PumpCareDbContext>(opcije =>
+    opcije.UseSqlServer(builder.Configuration.GetConnectionString("PumpCare")));
+
+builder.Services.AddScoped<PumpaRepo>();
+builder.Services.AddScoped<LookupRepo>();
+builder.Services.AddScoped<KorisnikRepo>();
+builder.Services.AddScoped<PrijavaRepo>();
+builder.Services.AddScoped<PrijavaLogika>();
+
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
