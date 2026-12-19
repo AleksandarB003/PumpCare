@@ -1,0 +1,12 @@
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\bin\Debug\net8.0\PumpCare.Podaci.deps.json
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\bin\Debug\net8.0\PumpCare.Podaci.dll
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\bin\Debug\net8.0\PumpCare.Podaci.pdb
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\obj\Debug\net8.0\PumpCare.Podaci.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\obj\Debug\net8.0\PumpCare.Podaci.AssemblyInfoInputs.cache
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\obj\Debug\net8.0\PumpCare.Podaci.AssemblyInfo.cs
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\obj\Debug\net8.0\PumpCare.Podaci.csproj.CoreCompileInputs.cache
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\obj\Debug\net8.0\PumpCare.Podaci.sourcelink.json
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\obj\Debug\net8.0\PumpCare.Podaci.dll
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\obj\Debug\net8.0\refint\PumpCare.Podaci.dll
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\obj\Debug\net8.0\PumpCare.Podaci.pdb
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.Podaci\obj\Debug\net8.0\ref\PumpCare.Podaci.dll

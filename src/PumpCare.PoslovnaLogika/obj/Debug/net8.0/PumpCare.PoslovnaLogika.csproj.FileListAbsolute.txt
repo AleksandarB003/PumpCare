@@ -1,0 +1,16 @@
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\bin\Debug\net8.0\PumpCare.PoslovnaLogika.deps.json
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\bin\Debug\net8.0\PumpCare.PoslovnaLogika.dll
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\bin\Debug\net8.0\PumpCare.PoslovnaLogika.pdb
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\bin\Debug\net8.0\PumpCare.Podaci.dll
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\bin\Debug\net8.0\PumpCare.Podaci.pdb
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\PumpCare.PoslovnaLogika.csproj.AssemblyReference.cache
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\PumpCare.PoslovnaLogika.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\PumpCare.PoslovnaLogika.AssemblyInfoInputs.cache
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\PumpCare.PoslovnaLogika.AssemblyInfo.cs
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\PumpCare.PoslovnaLogika.csproj.CoreCompileInputs.cache
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\PumpCare.PoslovnaLogika.sourcelink.json
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\PumpCare.FF1D8CE5.Up2Date
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\PumpCare.PoslovnaLogika.dll
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\refint\PumpCare.PoslovnaLogika.dll
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\PumpCare.PoslovnaLogika.pdb
+C:\Users\FentBot\Desktop\SOFT\PumpCare\PumpCare\src\PumpCare.PoslovnaLogika\obj\Debug\net8.0\ref\PumpCare.PoslovnaLogika.dll
