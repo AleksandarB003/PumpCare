@@ -11,10 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\PumpCare.Dto\PumpCare.Dto.csproj" />
     <ProjectReference Include="..\PumpCare.PoslovnaLogika\PumpCare.PoslovnaLogika.csproj" />
   </ItemGroup>
