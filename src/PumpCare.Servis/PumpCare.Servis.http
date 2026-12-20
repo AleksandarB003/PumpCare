@@ -1,0 +1,6 @@
+@PumpCare.Servis_HostAddress = http://localhost:5262
+
+GET {{PumpCare.Servis_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
