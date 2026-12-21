@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using PumpCare.Web.Servisi;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +11,14 @@ builder.Services.AddHttpClient<PumpCareKlijent>(klijent =>
 {
     klijent.BaseAddress = new Uri(builder.Configuration["Servis:BaseUrl"]!);
 });
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(opcije =>
+    {
+        opcije.LoginPath = "/Pristup/Login";
+        opcije.AccessDeniedPath = "/Pristup/Login";
+        opcije.ExpireTimeSpan = TimeSpan.FromHours(8);
+    });
 
 var app = builder.Build();
 
@@ -25,6 +35,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

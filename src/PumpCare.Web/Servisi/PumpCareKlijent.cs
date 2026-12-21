@@ -32,5 +32,15 @@ namespace PumpCare.Web.Servisi
             odgovor.EnsureSuccessStatusCode();
             return await odgovor.Content.ReadFromJsonAsync<PrijavaDto>();
         }
+
+        public async Task<KorisnikDto?> PrijaviKorisnikaAsync(PrijavaKorisnikaDto dto)
+        {
+            HttpResponseMessage odgovor = await _http.PostAsJsonAsync("api/korisnici/prijava", dto);
+            if (odgovor.StatusCode == HttpStatusCode.Unauthorized)
+                return null;
+
+            odgovor.EnsureSuccessStatusCode();
+            return await odgovor.Content.ReadFromJsonAsync<KorisnikDto>();
+        }
     }
 }

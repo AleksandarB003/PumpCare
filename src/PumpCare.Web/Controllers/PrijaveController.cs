@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PumpCare.Dto;
 using PumpCare.Web.Servisi;
 
 namespace PumpCare.Web.Controllers
 {
+    [Authorize]
     public class PrijaveController : Controller
     {
         private readonly PumpCareKlijent _klijent;
