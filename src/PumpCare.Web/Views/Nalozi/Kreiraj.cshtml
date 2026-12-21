@@ -1,0 +1,97 @@
+﻿@model NalogViewModel
+@using PumpCare.Web.ViewModels
+@{
+    ViewData["Title"] = "Novi radni nalog";
+}
+
+<h1>Novi radni nalog</h1>
+
+@if (Model.Prijava != null)
+{
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5 card-title">Prijava #@Model.Prijava.Id</h2>
+            <p class="mb-1"><strong>Pumpa:</strong> @Model.Prijava.PumpaSifra, @Model.Prijava.PumpaNaziv</p>
+            <p class="mb-1"><strong>Tip kvara:</strong> @Model.Prijava.TipKvara (hitnost: @Model.Prijava.Hitnost)</p>
+            <p class="mb-0"><strong>Opis:</strong> @Model.Prijava.Opis</p>
+        </div>
+    </div>
+}
+
+<form asp-action="Kreiraj" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="PrijavaId" />
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="DodeljeniTehnicarId" class="form-label"></label>
+            <select asp-for="DodeljeniTehnicarId" asp-items="Model.Tehnicari" class="form-select">
+                <option value="0">-- izaberite --</option>
+            </select>
+            <span asp-validation-for="DodeljeniTehnicarId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="PrioritetId" class="form-label"></label>
+            <select asp-for="PrioritetId" asp-items="Model.Prioriteti" class="form-select">
+                <option value="0">-- izaberite --</option>
+            </select>
+            <span asp-validation-for="PrioritetId" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="Rok" class="form-label"></label>
+            <input asp-for="Rok" class="form-control" type="date" />
+            <span asp-validation-for="Rok" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Napomena" class="form-label"></label>
+        <textarea asp-for="Napomena" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Napomena" class="text-danger"></span>
+    </div>
+
+    <h2 class="h4">Stavke naloga</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Opis posla</th>
+                <th>Utrošeni deo</th>
+                <th style="width: 120px">Količina</th>
+            </tr>
+        </thead>
+        <tbody id="stavke">
+            @for (int i = 0; i < Model.Stavke.Count; i++)
+            {
+                <tr>
+                    <td><input asp-for="Stavke[i].OpisPosla" class="form-control" /></td>
+                    <td><input asp-for="Stavke[i].UtrosenDeo" class="form-control" /></td>
+                    <td><input asp-for="Stavke[i].Kolicina" type="number" min="0" class="form-control" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="button" id="dodajStavku" class="btn btn-outline-secondary btn-sm mb-4">Dodaj stavku</button>
+
+    <div>
+        <button type="submit" class="btn btn-primary">Kreiraj nalog</button>
+        <a asp-controller="Prijave" asp-action="Detalji" asp-route-id="@Model.PrijavaId" class="btn btn-secondary">Odustani</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('dodajStavku').addEventListener('click', function () {
+            var telo = document.getElementById('stavke');
+            var i = telo.querySelectorAll('tr').length;
+            var red = document.createElement('tr');
+            red.innerHTML =
+                '<td><input name="Stavke[' + i + '].OpisPosla" class="form-control" /></td>' +
+                '<td><input name="Stavke[' + i + '].UtrosenDeo" class="form-control" /></td>' +
+                '<td><input name="Stavke[' + i + '].Kolicina" type="number" min="0" value="0" class="form-control" /></td>';
+            telo.appendChild(red);
+        });
+    </script>
+}

@@ -1,0 +1,71 @@
+﻿@model NalogDto
+@{
+    ViewData["Title"] = "Radni nalog";
+}
+
+<h1>Radni nalog #@Model.Id</h1>
+
+@if (ViewBag.Poruka != null)
+{
+    <div class="alert alert-success">@ViewBag.Poruka</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Prijava</dt>
+    <dd class="col-sm-9">
+        <a asp-controller="Prijave" asp-action="Detalji" asp-route-id="@Model.PrijavaId">#@Model.PrijavaId</a>
+    </dd>
+
+    <dt class="col-sm-3">Pumpa</dt>
+    <dd class="col-sm-9">@Model.PumpaSifra, @Model.PumpaNaziv</dd>
+
+    <dt class="col-sm-3">Dodeljen tehničaru</dt>
+    <dd class="col-sm-9">@Model.DodeljeniTehnicar</dd>
+
+    <dt class="col-sm-3">Kreirao</dt>
+    <dd class="col-sm-9">@Model.Kreirao</dd>
+
+    <dt class="col-sm-3">Prioritet</dt>
+    <dd class="col-sm-9">@Model.Prioritet</dd>
+
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">@Model.StatusNaloga</dd>
+
+    <dt class="col-sm-3">Datum kreiranja</dt>
+    <dd class="col-sm-9">@Model.DatumKreiranja.ToString("dd.MM.yyyy HH:mm")</dd>
+
+    <dt class="col-sm-3">Rok</dt>
+    <dd class="col-sm-9">@(Model.Rok.HasValue ? Model.Rok.Value.ToString("dd.MM.yyyy") : "-")</dd>
+
+    @if (Model.DatumZavrsetka.HasValue)
+    {
+        <dt class="col-sm-3">Završen</dt>
+        <dd class="col-sm-9">@Model.DatumZavrsetka.Value.ToString("dd.MM.yyyy HH:mm")</dd>
+    }
+
+    <dt class="col-sm-3">Napomena</dt>
+    <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Napomena) ? "-" : Model.Napomena)</dd>
+</dl>
+
+<h2 class="h4">Stavke</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Opis posla</th>
+            <th>Utrošeni deo</th>
+            <th>Količina</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model.Stavke)
+        {
+            <tr>
+                <td>@s.OpisPosla</td>
+                <td>@(string.IsNullOrEmpty(s.UtrosenDeo) ? "-" : s.UtrosenDeo)</td>
+                <td>@s.Kolicina</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Nazad na listu naloga</a>
