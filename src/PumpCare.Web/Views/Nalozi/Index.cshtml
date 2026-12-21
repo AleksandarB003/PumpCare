@@ -71,7 +71,7 @@ else
                     <td>@n.PumpaSifra, @n.PumpaNaziv</td>
                     <td>@n.DodeljeniTehnicar</td>
                     <td><span class="badge text-bg-@(BojaPrioriteta(n.PrioritetId))">@n.Prioritet</span></td>
-                    <td>@(n.Rok.HasValue ? n.Rok.Value.ToString("dd.MM.yyyy") : "-")</td>
+                    <td>@(n.Rok.HasValue? n.Rok.Value.ToString("dd.MM.yyyy") : "-")</td>
                     <td>@n.StatusNaloga</td>
                     <td><a asp-action="Detalji" asp-route-id="@n.Id">Detalji</a></td>
                 </tr>

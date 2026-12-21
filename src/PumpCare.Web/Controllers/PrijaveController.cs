@@ -40,6 +40,10 @@ namespace PumpCare.Web.Controllers
                 if (prijava == null)
                     return NotFound();
 
+                NalogDto? nalog = await _klijent.DajNalogZaPrijavuAsync(id);
+                ViewBag.NalogId = nalog?.Id;
+                ViewBag.Greska = TempData["Greska"];
+
                 return View(prijava);
             }
             catch (HttpRequestException)

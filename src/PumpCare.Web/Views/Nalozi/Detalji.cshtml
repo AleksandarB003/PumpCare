@@ -35,7 +35,7 @@
     <dd class="col-sm-9">@Model.DatumKreiranja.ToString("dd.MM.yyyy HH:mm")</dd>
 
     <dt class="col-sm-3">Rok</dt>
-    <dd class="col-sm-9">@(Model.Rok.HasValue ? Model.Rok.Value.ToString("dd.MM.yyyy") : "-")</dd>
+    <dd class="col-sm-9">@(Model.Rok.HasValue? Model.Rok.Value.ToString("dd.MM.yyyy") : "-")</dd>
 
     @if (Model.DatumZavrsetka.HasValue)
     {
