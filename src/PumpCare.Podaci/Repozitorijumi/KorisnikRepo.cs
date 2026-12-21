@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PumpCare.Podaci.Kontekst;
 using PumpCare.Podaci.Modeli;
+using PumpCare.Podaci.Enumi;
 
 namespace PumpCare.Podaci.Repozitorijumi
 {
@@ -21,6 +22,15 @@ namespace PumpCare.Podaci.Repozitorijumi
         public KorisnikModel? GetByKorisnickoIme(string korisnickoIme)
         {
             return _kontekst.Korisnici.AsNoTracking().FirstOrDefault(k => k.KorisnickoIme == korisnickoIme);
+        }
+
+        public List<KorisnikModel> GetTehnicari()
+        {
+            int tehnicarId = (int)Uloga.Tehnicar;
+            return _kontekst.Korisnici.AsNoTracking()
+                .Where(k => k.UlogaId == tehnicarId && k.Aktivan)
+                .OrderBy(k => k.Prezime).ThenBy(k => k.Ime)
+                .ToList();
         }
     }
 }

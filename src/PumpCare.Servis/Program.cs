@@ -19,6 +19,11 @@ builder.Services.AddScoped<LookupRepo>();
 builder.Services.AddScoped<KorisnikRepo>();
 builder.Services.AddScoped<PrijavaRepo>();
 builder.Services.AddScoped<PrijavaLogika>();
+builder.Services.AddScoped<PumpaLogika>();
+builder.Services.AddScoped<LookupLogika>();
+builder.Services.AddScoped<KorisnikLogika>();
+builder.Services.AddScoped<NalogRepo>();
+builder.Services.AddScoped<NalogLogika>();
 
 builder.Services.AddSwaggerGen();
 

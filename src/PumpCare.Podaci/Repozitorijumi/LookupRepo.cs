@@ -22,5 +22,10 @@ namespace PumpCare.Podaci.Repozitorijumi
         {
             return _kontekst.Hitnosti.AsNoTracking().OrderBy(h => h.Id).ToList();
         }
+
+        public List<PrioritetModel> GetPrioriteti()
+        {
+            return _kontekst.Prioriteti.AsNoTracking().OrderBy(p => p.Id).ToList();
+        }
     }
 }

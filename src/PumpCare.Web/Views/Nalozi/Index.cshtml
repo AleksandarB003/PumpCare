@@ -1,0 +1,81 @@
+﻿@model List<NalogDto>
+@{
+    ViewData["Title"] = "Radni nalozi";
+    int? izabran = ViewBag.StatusId;
+    var statusi = new Dictionary<int, string>
+    {
+        { 1, "Kreiran" }, { 2, "U toku" }, { 3, "Završen" }, { 4, "Otkazan" }
+    };
+}
+
+@functions {
+    string BojaPrioriteta(int prioritetId)
+    {
+        return prioritetId switch
+        {
+            1 => "secondary",
+            2 => "info",
+            3 => "warning",
+            _ => "danger"
+        };
+    }
+}
+
+<h1>Radni nalozi</h1>
+
+@if (ViewBag.Greska != null)
+{
+    <div class="alert alert-danger">@ViewBag.Greska</div>
+}
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="statusId" class="form-select">
+            <option value="">Svi statusi</option>
+            @foreach (var s in statusi)
+            {
+                <option value="@s.Key" selected="@(izabran == s.Key)">@s.Value</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtriraj</button>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p>Nema radnih naloga.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Nalog</th>
+                <th>Prijava</th>
+                <th>Pumpa</th>
+                <th>Tehničar</th>
+                <th>Prioritet</th>
+                <th>Rok</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var n in Model)
+            {
+                <tr>
+                    <td>#@n.Id</td>
+                    <td><a asp-controller="Prijave" asp-action="Detalji" asp-route-id="@n.PrijavaId">#@n.PrijavaId</a></td>
+                    <td>@n.PumpaSifra, @n.PumpaNaziv</td>
+                    <td>@n.DodeljeniTehnicar</td>
+                    <td><span class="badge text-bg-@(BojaPrioriteta(n.PrioritetId))">@n.Prioritet</span></td>
+                    <td>@(n.Rok.HasValue? n.Rok.Value.ToString("dd.MM.yyyy") : "-")</td>
+                    <td>@n.StatusNaloga</td>
+                    <td><a asp-action="Detalji" asp-route-id="@n.Id">Detalji</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

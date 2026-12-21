@@ -1,0 +1,46 @@
+﻿@model PrijavaDto
+@{
+    ViewData["Title"] = "Detalji prijave";
+    int? nalogId = ViewBag.NalogId;
+}
+
+<h1>Prijava #@Model.Id</h1>
+
+@if (ViewBag.Greska != null)
+{
+    <div class="alert alert-danger">@ViewBag.Greska</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Pumpa</dt>
+    <dd class="col-sm-9">@Model.PumpaSifra, @Model.PumpaNaziv</dd>
+
+    <dt class="col-sm-3">Tip kvara</dt>
+    <dd class="col-sm-9">@Model.TipKvara</dd>
+
+    <dt class="col-sm-3">Hitnost</dt>
+    <dd class="col-sm-9">@Model.Hitnost</dd>
+
+    <dt class="col-sm-3">Opis</dt>
+    <dd class="col-sm-9">@Model.Opis</dd>
+
+    <dt class="col-sm-3">Prijavio</dt>
+    <dd class="col-sm-9">@Model.Tehnicar</dd>
+
+    <dt class="col-sm-3">Vreme prijave</dt>
+    <dd class="col-sm-9">@Model.VremePrijave.ToString("dd.MM.yyyy HH:mm")</dd>
+
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">@Model.StatusPrijave</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Nazad na listu</a>
+
+@if (nalogId.HasValue)
+{
+    <a asp-controller="Nalozi" asp-action="Detalji" asp-route-id="@nalogId.Value" class="btn btn-primary">Pogledaj radni nalog</a>
+}
+else if (Model.StatusPrijaveId == 1 || Model.StatusPrijaveId == 2)
+{
+    <a asp-controller="Nalozi" asp-action="Kreiraj" asp-route-prijavaId="@Model.Id" class="btn btn-success">Kreiraj radni nalog</a>
+}

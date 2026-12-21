@@ -1,0 +1,80 @@
+﻿@model List<PrijavaDto>
+@{
+    ViewData["Title"] = "Prijave kvarova";
+    int? izabran = ViewBag.StatusId;
+    var statusi = new Dictionary<int, string>
+    {
+        { 1, "Prijavljena" }, { 2, "U obradi" }, { 3, "Nalog kreiran" },
+        { 4, "U toku" }, { 5, "Završena" }, { 6, "Odbačena" }
+    };
+}
+
+@functions {
+    string BojaHitnosti(int hitnostId)
+    {
+        return hitnostId switch
+        {
+            1 => "secondary",
+            2 => "info",
+            3 => "warning",
+            _ => "danger"
+        };
+    }
+}
+
+<h1>Prijave kvarova</h1>
+
+@if (ViewBag.Greska != null)
+{
+    <div class="alert alert-danger">@ViewBag.Greska</div>
+}
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <select name="statusId" class="form-select">
+            <option value="">Svi statusi</option>
+            @foreach (var s in statusi)
+            {
+                <option value="@s.Key" selected="@(izabran == s.Key)">@s.Value</option>
+            }
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtriraj</button>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p>Nema prijava.</p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Vreme prijave</th>
+                <th>Pumpa</th>
+                <th>Tip kvara</th>
+                <th>Hitnost</th>
+                <th>Tehničar</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.VremePrijave.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@p.PumpaSifra, @p.PumpaNaziv</td>
+                    <td>@p.TipKvara</td>
+                    <td><span class="badge text-bg-@(BojaHitnosti(p.HitnostId))">@p.Hitnost</span></td>
+                    <td>@p.Tehnicar</td>
+                    <td>@p.StatusPrijave</td>
+                    <td><a asp-action="Detalji" asp-route-id="@p.Id">Detalji</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

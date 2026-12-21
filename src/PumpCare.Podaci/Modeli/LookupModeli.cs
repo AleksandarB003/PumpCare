@@ -20,4 +20,10 @@ namespace PumpCare.Podaci.Modeli
 
     [Table("StatusPrijave")]
     public class StatusPrijaveModel : LookupModel { }
+
+    [Table("Prioritet")]
+    public class PrioritetModel : LookupModel { }
+
+    [Table("StatusNaloga")]
+    public class StatusNalogaModel : LookupModel { }
 }
