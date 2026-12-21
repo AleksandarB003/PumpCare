@@ -1,7 +1,14 @@
+using PumpCare.Web.Servisi;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddHttpClient<PumpCareKlijent>(klijent =>
+{
+    klijent.BaseAddress = new Uri(builder.Configuration["Servis:BaseUrl"]!);
+});
 
 var app = builder.Build();
 
