@@ -1,0 +1,31 @@
+﻿@model PrijavaDto
+@{
+    ViewData["Title"] = "Detalji prijave";
+}
+
+<h1>Prijava #@Model.Id</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Pumpa</dt>
+    <dd class="col-sm-9">@Model.PumpaSifra, @Model.PumpaNaziv</dd>
+
+    <dt class="col-sm-3">Tip kvara</dt>
+    <dd class="col-sm-9">@Model.TipKvara</dd>
+
+    <dt class="col-sm-3">Hitnost</dt>
+    <dd class="col-sm-9">@Model.Hitnost</dd>
+
+    <dt class="col-sm-3">Opis</dt>
+    <dd class="col-sm-9">@Model.Opis</dd>
+
+    <dt class="col-sm-3">Prijavio</dt>
+    <dd class="col-sm-9">@Model.Tehnicar</dd>
+
+    <dt class="col-sm-3">Vreme prijave</dt>
+    <dd class="col-sm-9">@Model.VremePrijave.ToString("dd.MM.yyyy HH:mm")</dd>
+
+    <dt class="col-sm-3">Status</dt>
+    <dd class="col-sm-9">@Model.StatusPrijave</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Nazad na listu</a>
