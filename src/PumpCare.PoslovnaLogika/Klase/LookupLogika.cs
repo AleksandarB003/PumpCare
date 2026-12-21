@@ -21,5 +21,10 @@ namespace PumpCare.PoslovnaLogika.Klase
         {
             return _lookupRepo.GetHitnosti();
         }
+
+        public List<PrioritetModel> DajPrioritete()
+        {
+            return _lookupRepo.GetPrioriteti();
+        }
     }
 }

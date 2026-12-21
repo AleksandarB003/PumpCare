@@ -24,5 +24,10 @@ namespace PumpCare.PoslovnaLogika.Klase
             bool ispravna = BCrypt.Net.BCrypt.Verify(lozinka, korisnik.LozinkaHash);
             return ispravna ? korisnik : null;
         }
+
+        public List<KorisnikModel> DajTehnicare()
+        {
+            return _korisnikRepo.GetTehnicari();
+        }
     }
 }
