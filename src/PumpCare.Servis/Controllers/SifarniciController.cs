@@ -46,5 +46,21 @@ namespace PumpCare.Servis.Controllers
                 return StatusCode(500, new { greska = ex.Message });
             }
         }
+
+        [HttpGet("prioriteti")]
+        public IActionResult GetPrioriteti()
+        {
+            try
+            {
+                var lista = _logika.DajPrioritete()
+                    .Select(p => new LookupDto { Id = p.Id, Naziv = p.Naziv })
+                    .ToList();
+                return Ok(lista);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { greska = ex.Message });
+            }
+        }
     }
 }

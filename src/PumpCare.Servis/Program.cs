@@ -22,6 +22,8 @@ builder.Services.AddScoped<PrijavaLogika>();
 builder.Services.AddScoped<PumpaLogika>();
 builder.Services.AddScoped<LookupLogika>();
 builder.Services.AddScoped<KorisnikLogika>();
+builder.Services.AddScoped<NalogRepo>();
+builder.Services.AddScoped<NalogLogika>();
 
 builder.Services.AddSwaggerGen();
 

@@ -43,5 +43,29 @@ namespace PumpCare.Servis.Controllers
                 return StatusCode(500, new { greska = ex.Message });
             }
         }
+
+        [HttpGet("tehnicari")]
+        public IActionResult GetTehnicari()
+        {
+            try
+            {
+                var lista = _logika.DajTehnicare()
+                    .Select(k => new KorisnikDto
+                    {
+                        Id = k.Id,
+                        KorisnickoIme = k.KorisnickoIme,
+                        Ime = k.Ime,
+                        Prezime = k.Prezime,
+                        UlogaId = k.UlogaId,
+                        Uloga = "Tehničar"
+                    })
+                    .ToList();
+                return Ok(lista);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { greska = ex.Message });
+            }
+        }
     }
 }
