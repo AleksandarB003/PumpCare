@@ -31,6 +31,10 @@ namespace PumpCare.Podaci.Kontekst
               .HasOne(n => n.DodeljeniTehnicar)
               .WithMany()
               .HasForeignKey(n => n.DodeljeniTehnicarId);
+            mb.Entity<RadniNalogModel>()
+              .HasMany(n => n.Stavke)
+              .WithOne()
+              .HasForeignKey(s => s.RadniNalogId);
         }
     }
 }
